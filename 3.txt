@@ -1,3 +1,28 @@
+C:\Windows\system32>sc query LanmanServer
+
+SERVICE_NAME: LanmanServer
+        TYPE               : 30  WIN32
+        STATE              : 4  RUNNING
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+C:\Windows\system32>sc qc LanmanServer
+[SC] QueryServiceConfig 成功
+
+SERVICE_NAME: LanmanServer
+        TYPE               : 20  WIN32_SHARE_PROCESS
+        START_TYPE         : 2   AUTO_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : C:\Windows\system32\svchost.exe -k netsvcs -p
+        LOAD_ORDER_GROUP   :
+        TAG                : 0
+        DISPLAY_NAME       : Server
+        DEPENDENCIES       : SamSS
+                           : Srv2
+        SERVICE_START_NAME : LocalSystem
 PS C:\Windows\system32> Get-WinEvent -LogName "Microsoft-Windows-SMBServer/Operational" -MaxEvents 50 |
 >>     Format-List TimeCreated, Id, LevelDisplayName, Message                                                           
 
