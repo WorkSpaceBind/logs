@@ -1,0 +1,1870 @@
+客户端：
+PS C:\Windows\system32> Test-NetConnection 172.17.206.98 -Port 445 -InformationLevel Detailed                           
+                                                                                                                        ComputerName            : 172.17.206.98                                                                                 RemoteAddress           : 172.17.206.98                                                                                 RemotePort              : 445                                                                                           NameResolutionResults   : 172.17.206.98                                                                                 MatchingIPsecRules      :                                                                                               NetworkIsolationContext : Private Network
+InterfaceAlias          : 以太网
+SourceAddress           : 172.17.206.106
+NetRoute (NextHop)      : 0.0.0.0
+TcpTestSucceeded        : True
+服务端：
+PS C:\Windows\system32> while ($true) {
+>>     Get-NetTCPConnection -LocalPort 445 -ErrorAction SilentlyContinue |
+>>         Format-Table LocalAddress,RemoteAddress,RemotePort,State -AutoSize
+>>     Start-Sleep -Milliseconds 200
+>> }     
+客户端：
+PS C:\Windows\system32> net use \\172.17.206.98\IPC$ /persistent:no                                                     发生系统错误 53。
+
+找不到网络路径。
+
+PS C:\Windows\system32> Get-WinEvent -FilterHashtable @{
+>>     LogName = 'Microsoft-Windows-SmbClient/Connectivity'
+>>     StartTime = (Get-Date).AddMinutes(-2)
+>> } -ErrorAction SilentlyContinue |
+>>     Select-Object TimeCreated,Id,LevelDisplayName,Message |
+>>     Format-List                                                                                                      
+
+TimeCreated      : 2026/12/17 21:25:22
+Id               : 30800
+LevelDisplayName : 错误
+Message          : 服务器名称无法解析。
+
+                   错误: 不支持所请求的接口。
+
+                   服务器名称: 172.17.206.98
+
+                   指导:
+                   客户端无法解析 DNS 或 WINS 中的服务器地址。此问题通常会在将计算机加入域后立即显现，因为此时客户端的
+                   DNS 注册可能尚未传播到所有 DNS 服务器。当指向主 DNS 本身的 DNS 服务器(例如域控制器)上的系统启动时，
+                   也可能发生此事件。你应当使用 IPCONFIG /ALL 和 NSLOOKUP 验证此计算机上的 DNS 客户端设置。
+服务端：
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
+
+
+
+LocalAddress  RemoteAddress RemotePort       State
+------------  ------------- ----------       -----
+::            ::                     0      Listen
+172.17.206.98 172.17.206.98      49719 Established
