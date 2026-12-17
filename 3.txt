@@ -1,0 +1,837 @@
+PS C:\Windows\system32> Get-WinEvent -LogName "Microsoft-Windows-SMBServer/Operational" -MaxEvents 50 |
+>>     Format-List TimeCreated, Id, LevelDisplayName, Message                                                           
+
+TimeCreated      : 2026/12/17 20:42:02
+Id               : 1023
+LevelDisplayName : 信息
+Message          : 此服务器存在的一个或多个共享已启用了基于存取的枚举。
+
+                   指南:
+
+                   如果使用服务器管理器或 Set-SmbShare Windows PowerShell cmdlet 在一个或多个共享上启用了基于存取的枚举
+                   ，则可能会发生此事件。若客户端连接到共享，并且其文件夹包含用户无权访问的许多对等方级别的资源，则基于
+                   存取的枚举将提升 CPU 使用率。你可以通过在 Windows 注册表中配置 ABELevel 值来控制 CPU 使用率:
+
+                   HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanmanServer\Parameters\ABELevel [DWORD]
+
+                   你可以将 ABELevel 的值设置为较大的深度，以最大程度减少 CPU 开销，但是这样做会降低基于存取的枚举的效
+                   率:
+
+                   值 = 0: 基于存取的枚举在所有级别上启用
+
+                   Value = 1: 基于存取的枚举在深度级别 1 启用(例如: \server\share)
+
+                   值 = 2: 基于存取的枚举在深度级别 2 启用(例如: \server\share\folder)
+
+                   你可以继续设置值以对应多个深度级别。
+
+TimeCreated      : 2026/12/17 20:42:02
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:37:14
+Id               : 1023
+LevelDisplayName : 信息
+Message          : 此服务器存在的一个或多个共享已启用了基于存取的枚举。
+
+                   指南:
+
+                   如果使用服务器管理器或 Set-SmbShare Windows PowerShell cmdlet 在一个或多个共享上启用了基于存取的枚举
+                   ，则可能会发生此事件。若客户端连接到共享，并且其文件夹包含用户无权访问的许多对等方级别的资源，则基于
+                   存取的枚举将提升 CPU 使用率。你可以通过在 Windows 注册表中配置 ABELevel 值来控制 CPU 使用率:
+
+                   HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanmanServer\Parameters\ABELevel [DWORD]
+
+                   你可以将 ABELevel 的值设置为较大的深度，以最大程度减少 CPU 开销，但是这样做会降低基于存取的枚举的效
+                   率:
+
+                   值 = 0: 基于存取的枚举在所有级别上启用
+
+                   Value = 1: 基于存取的枚举在深度级别 1 启用(例如: \server\share)
+
+                   值 = 2: 基于存取的枚举在深度级别 2 启用(例如: \server\share\folder)
+
+                   你可以继续设置值以对应多个深度级别。
+
+TimeCreated      : 2026/12/17 20:37:14
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:33:41
+Id               : 1023
+LevelDisplayName : 信息
+Message          : 此服务器存在的一个或多个共享已启用了基于存取的枚举。
+
+                   指南:
+
+                   如果使用服务器管理器或 Set-SmbShare Windows PowerShell cmdlet 在一个或多个共享上启用了基于存取的枚举
+                   ，则可能会发生此事件。若客户端连接到共享，并且其文件夹包含用户无权访问的许多对等方级别的资源，则基于
+                   存取的枚举将提升 CPU 使用率。你可以通过在 Windows 注册表中配置 ABELevel 值来控制 CPU 使用率:
+
+                   HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanmanServer\Parameters\ABELevel [DWORD]
+
+                   你可以将 ABELevel 的值设置为较大的深度，以最大程度减少 CPU 开销，但是这样做会降低基于存取的枚举的效
+                   率:
+
+                   值 = 0: 基于存取的枚举在所有级别上启用
+
+                   Value = 1: 基于存取的枚举在深度级别 1 启用(例如: \server\share)
+
+                   值 = 2: 基于存取的枚举在深度级别 2 启用(例如: \server\share\folder)
+
+                   你可以继续设置值以对应多个深度级别。
+
+TimeCreated      : 2026/12/17 20:33:41
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:29:10
+Id               : 1023
+LevelDisplayName : 信息
+Message          : 此服务器存在的一个或多个共享已启用了基于存取的枚举。
+
+                   指南:
+
+                   如果使用服务器管理器或 Set-SmbShare Windows PowerShell cmdlet 在一个或多个共享上启用了基于存取的枚举
+                   ，则可能会发生此事件。若客户端连接到共享，并且其文件夹包含用户无权访问的许多对等方级别的资源，则基于
+                   存取的枚举将提升 CPU 使用率。你可以通过在 Windows 注册表中配置 ABELevel 值来控制 CPU 使用率:
+
+                   HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanmanServer\Parameters\ABELevel [DWORD]
+
+                   你可以将 ABELevel 的值设置为较大的深度，以最大程度减少 CPU 开销，但是这样做会降低基于存取的枚举的效
+                   率:
+
+                   值 = 0: 基于存取的枚举在所有级别上启用
+
+                   Value = 1: 基于存取的枚举在深度级别 1 启用(例如: \server\share)
+
+                   值 = 2: 基于存取的枚举在深度级别 2 启用(例如: \server\share\folder)
+
+                   你可以继续设置值以对应多个深度级别。
+
+TimeCreated      : 2026/12/17 20:29:10
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:28:26
+Id               : 1023
+LevelDisplayName : 信息
+Message          : 此服务器存在的一个或多个共享已启用了基于存取的枚举。
+
+                   指南:
+
+                   如果使用服务器管理器或 Set-SmbShare Windows PowerShell cmdlet 在一个或多个共享上启用了基于存取的枚举
+                   ，则可能会发生此事件。若客户端连接到共享，并且其文件夹包含用户无权访问的许多对等方级别的资源，则基于
+                   存取的枚举将提升 CPU 使用率。你可以通过在 Windows 注册表中配置 ABELevel 值来控制 CPU 使用率:
+
+                   HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanmanServer\Parameters\ABELevel [DWORD]
+
+                   你可以将 ABELevel 的值设置为较大的深度，以最大程度减少 CPU 开销，但是这样做会降低基于存取的枚举的效
+                   率:
+
+                   值 = 0: 基于存取的枚举在所有级别上启用
+
+                   Value = 1: 基于存取的枚举在深度级别 1 启用(例如: \server\share)
+
+                   值 = 2: 基于存取的枚举在深度级别 2 启用(例如: \server\share\folder)
+
+                   你可以继续设置值以对应多个深度级别。
+
+TimeCreated      : 2026/12/17 20:28:26
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:55:29
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:48:31
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:37:40
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:31:34
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:29:51
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:28:33
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:20:55
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:07:20
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 14:39:26
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:26:50
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:26:50
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:25:36
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:25:36
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:24:56
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:24:56
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:22:22
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:22:22
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:20:43
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:20:42
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:17:42
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:17:42
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:13:48
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:13:48
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:12:13
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:12:13
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:05:35
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:05:35
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:02:16
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:02:15
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:00:40
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 17:00:40
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:48:48
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 16:48:48
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:46:39
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 16:46:38
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:42:45
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 16:42:45
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:39:39
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+TimeCreated      : 2026/8/31 16:39:39
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:35:48
+Id               : 1027
+LevelDisplayName : 信息
+Message          : 文件和打印机共享防火墙端口当前处于关闭状态。这是没有共享内容或位于公用网络的系统的默认配置。
+
+                   指导:
+
+                   若 Windows 防火墙未配置为启用文件和打印机共享规则，从而允许入站 SMB 流量，则可能会发生此事件。此事件
+                   会在没有配置自定义共享的计算机上发生。客户端无法访问此计算机上的 SMB 共享，除非允许 SMB 流量通过防火
+                   墙。
+
+
+
+PS C:\Windows\system32> Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters" |
+>>     Format-List *                                                                                                    
+
+EnableAuthenticateUserSharing : 0
+NullSessionPipes              : {}
+ServiceDll                    : C:\Windows\system32\srvsvc.dll
+ServiceDllUnloadOnStop        : 1
+autodisconnect                : 15
+enableforcedlogoff            : 1
+enablesecuritysignature       : 0
+requiresecuritysignature      : 0
+restrictnullsessaccess        : 1
+Guid                          : {204, 44, 227, 21...}
+PSPath                        : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Service
+                                s\LanmanServer\Parameters
+PSParentPath                  : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Service
+                                s\LanmanServer
+PSChildName                   : Parameters
+PSDrive                       : HKLM
+PSProvider                    : Microsoft.PowerShell.Core\Registry
+
+
+
+PS C:\Windows\system32> Get-NetAdapterBinding -Name "以太网" -AllBindings |
+>>     Where-Object { $_.Enabled -eq $true } |
+>>     Format-Table DisplayName, ComponentID                                                                            
+DisplayName                       ComponentID
+-----------                       -----------
+Microsoft 网络的文件和打印机共享  ms_server
+链路层拓扑发现映射器 I/O 驱动程序 ms_lltdio
+Microsoft RDMA - NDK              ms_rdma_ndk
+Internet 协议版本 6 (TCP/IPv6)    ms_tcpip6
+Internet 协议版本 4 (TCP/IPv4)    ms_tcpip
+Microsoft LLDP 协议驱动程序       ms_lldp
+以太网点对点协议                  ms_pppoe
+Microsoft 网络客户端              ms_msclient
+链路层拓扑发现响应程序            ms_rspndr
+NDIS 用户模式 I/O 协议            ms_ndisuio
+NetBIOS Interface                 ms_netbios
+WINS Client(TCP/IP) Protocol      ms_netbt
+QoS 数据包计划程序                ms_pacer
+WFP 本机 MAC 层轻型筛选器         ms_wfplwf_lower
+WFP 802.3 MAC 层轻型筛选器        ms_wfplwf_upper
