@@ -1,0 +1,617 @@
+PS C:\Windows\system32> Get-NetAdapterBinding -Name "以太网" -ComponentID ms_server |
+>>     Format-List *                                                                                                    
+
+ifAlias               : 以太网
+InterfaceAlias        : 以太网
+ifDesc                : Microsoft Hyper-V Network Adapter
+Caption               : MSFT_NetAdapterBindingSettingData 'Microsoft Hyper-V Network Adapter'
+Description           : Microsoft 网络的文件和打印机共享
+ElementName           : ms_server
+InstanceID            : {F392365D-7760-4414-BE00-680FC21B3B64}::ms_server
+InterfaceDescription  : Microsoft Hyper-V Network Adapter
+Name                  : 以太网
+Source                : 1
+SystemName            : DESKTOP-F8PVPAV
+BindName              : LanmanServer
+Characteristics       : 4
+ComponentClassGuid    : {4D36E974-E325-11CE-BFC1-08002BE10318}
+ComponentClassName    : Service
+ComponentID           : ms_server
+DisplayName           : Microsoft 网络的文件和打印机共享
+Enabled               : True
+PSComputerName        :
+CimClass              : ROOT/StandardCimv2:MSFT_NetAdapterBindingSettingData
+CimInstanceProperties : {Caption, Description, ElementName, InstanceID...}
+CimSystemProperties   : Microsoft.Management.Infrastructure.CimSystemProperties
+
+
+
+PS C:\Windows\system32> Get-WinEvent -LogName "Microsoft-Windows-SMBServer/Operational" -MaxEvents 100 |
+>>     Where-Object {
+>>         $_.Level -le 3
+>>     } |
+>>     Format-List TimeCreated, Id, LevelDisplayName, Message                                                           
+
+TimeCreated      : 2026/12/17 20:42:02
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:37:14
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:33:41
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:29:10
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 20:28:26
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:55:29
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:48:31
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:37:40
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:31:34
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:29:51
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:28:33
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:20:55
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 19:07:20
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/12/17 14:39:26
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:26:50
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:25:36
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:24:56
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:22:22
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:20:42
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:17:42
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:13:48
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:12:13
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:05:35
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:02:15
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 17:00:40
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:48:48
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:46:38
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:42:45
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:39:39
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:35:48
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+TimeCreated      : 2026/8/31 16:35:35
+Id               : 1025
+LevelDisplayName : 警告
+Message          : 一个或多个命名管道或共享已被标记为可供匿名用户访问。这会允许未经身份验证的用户连接到此服务器，从而增
+                   加计算机的安全风险。
+
+                   注册表项: HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters
+                   注册表值: NullSessionPipes、NullSessionShares
+                   默认值: 空值(或不存在)
+                   当前值: 非空值
+
+                   指导:
+
+                   在修改 NullSessionShares 和 NullSessionPipes 的默认值时，可能会发生此事件。在一台典型的文件服务器上
+                   ，这些设置并不存在或不包含任何值，这才是最安全的配置。默认情况下，域控制器会在 NullSessionShares 项
+                   中填入 netlogon、samr 和 lsarpc，以允许传统访问方法。
+
+                   
+C:\Windows\system32>reg query "HKLM\SYSTEM\CurrentControlSet\Services\srvnet"
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\srvnet
+    DependOnService    REG_MULTI_SZ    winquic
+    ErrorControl    REG_DWORD    0x1
+    Group    REG_SZ    Network
+    ImagePath    REG_EXPAND_SZ    System32\DRIVERS\srvnet.sys
+    Start    REG_DWORD    0x3
+    Type    REG_DWORD    0x2
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\srvnet\Parameters
+
+C:\Windows\system32>reg query "HKLM\SYSTEM\CurrentControlSet\Services\srv2"
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\srv2
+    DependOnService    REG_MULTI_SZ    srvnet
+    Description    REG_SZ    @%systemroot%\system32\srvsvc.dll,-105
+    DisplayName    REG_SZ    @%systemroot%\system32\srvsvc.dll,-104
+    ErrorControl    REG_DWORD    0x1
+    Group    REG_SZ    Network
+    ImagePath    REG_EXPAND_SZ    System32\DRIVERS\srv2.sys
+    Start    REG_DWORD    0x3
+    Type    REG_DWORD    0x2
+
+
+C:\Windows\system32>reg query "HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer"
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer
+    DependOnService    REG_MULTI_SZ    SamSS\0Srv2
+    Description    REG_SZ    @%systemroot%\system32\srvsvc.dll,-101
+    DisplayName    REG_SZ    @%systemroot%\system32\srvsvc.dll,-100
+    ErrorControl    REG_DWORD    0x1
+    FailureActions    REG_BINARY    80510100000000000000000003000000140000000100000060EA000001000000C0D401000000000000000000
+    ImagePath    REG_EXPAND_SZ    %SystemRoot%\system32\svchost.exe -k netsvcs -p
+    ObjectName    REG_SZ    LocalSystem
+    RequiredPrivileges    REG_MULTI_SZ    SeChangeNotifyPrivilege\0SeImpersonatePrivilege\0SeAuditPrivilege
+    ServiceSidType    REG_DWORD    0x1
+    Start    REG_DWORD    0x2
+    Type    REG_DWORD    0x20
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Aliases
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\AutotunedParameters
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\DefaultSecurity
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Linkage
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\ShareProviders
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Shares
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\TriggerInfo
+
+C:\Windows\system32>reg query "HKLM\SYSTEM\CurrentControlSet\Control\Network" /s /f "ms_server"
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Network\{4d36e974-e325-11ce-bfc1-08002be10318}\{52564552-5345-414E-2DD4-CF8F7555A888}
+    ComponentId    REG_SZ    ms_server
+
+搜索结束: 找到 1 匹配。
